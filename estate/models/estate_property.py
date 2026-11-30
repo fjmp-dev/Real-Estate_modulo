@@ -117,6 +117,8 @@ class EstateProperty(models.Model):
         for record in self:
             if record.state == "cancelled":
                 raise UserError(self.env._("Cancelled properties cannot be sold."))
+            if not record.offer_ids.filtered(lambda o: o.status == "accepted"):
+                raise UserError(self.env._("A property cannot be sold without an accepted offer."))
             record.state = "sold"
         return True
 

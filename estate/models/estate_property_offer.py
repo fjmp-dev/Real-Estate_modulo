@@ -83,6 +83,10 @@ class EstatePropertyOffer(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
+            if vals.get("property_id"):
+                prop = self.env["estate.property"].browse(vals["property_id"])
+                if prop.state == "sold":
+                    raise UserError(self.env._("Cannot create an offer for a sold property."))
             if vals.get("property_id") and vals.get("price"):
                 prop = self.env["estate.property"].browse(vals["property_id"])
                 if prop.offer_ids:
