@@ -1,7 +1,7 @@
 {
     'name': 'Real Estate',
     'author': 'Francisco Javier Martinez Pena',
-    'depends': ['base'],
+    'depends': ['base', 'mail'],
     'application': True,
     'license': 'LGPL-3',
     'data': [

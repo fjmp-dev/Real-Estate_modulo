@@ -64,11 +64,19 @@ class EstatePropertyOffer(models.Model):
                 "buyer_id": offer.partner_id.id,
                 "state": "offer_accepted",
             })
+            offer.property_id.message_post(body=self.env._(
+                "Offer of %(price)s from %(partner)s accepted.",
+                price="{:,.2f}".format(offer.price), partner=offer.partner_id.name,
+            ))
         return True
 
     def action_refuse(self):
         for offer in self:
             offer.status = "refused"
+            offer.property_id.message_post(body=self.env._(
+                "Offer of %(price)s from %(partner)s refused.",
+                price="{:,.2f}".format(offer.price), partner=offer.partner_id.name,
+            ))
         return True
 
     # Creación
