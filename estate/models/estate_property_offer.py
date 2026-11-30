@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.float_utils import float_compare
 
 
 class EstatePropertyOffer(models.Model):
@@ -69,3 +70,19 @@ class EstatePropertyOffer(models.Model):
         for offer in self:
             offer.status = "refused"
         return True
+
+    # Creación
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get("property_id") and vals.get("price"):
+                prop = self.env["estate.property"].browse(vals["property_id"])
+                if prop.offer_ids:
+                    best = max(prop.offer_ids.mapped("price"))
+                    if float_compare(vals["price"], best, precision_digits=2) < 0:
+                        raise UserError(self.env._(
+                            "The offer must be higher than %s.", "{:,.2f}".format(best)
+                        ))
+        offers = super().create(vals_list)
+        offers.property_id.filtered(lambda p: p.state == "new").write({"state": "offer_received"})
+        return offers
