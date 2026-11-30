@@ -5,6 +5,7 @@ from odoo.exceptions import UserError
 class EstatePropertyOffer(models.Model):
     _name = "estate.property.offer"
     _description = "Real Estate Property Offer"
+    _order = "price desc"
 
     _check_price = models.Constraint(
         "CHECK(price > 0)",
@@ -21,6 +22,9 @@ class EstatePropertyOffer(models.Model):
     )
     partner_id = fields.Many2one("res.partner", string="Partner", required=True)
     property_id = fields.Many2one("estate.property", required=True)
+    property_type_id = fields.Many2one(
+        related="property_id.property_type_id", store=True
+    )
     validity = fields.Integer(string="Validity (days)", default=7)
     date_deadline = fields.Date(
         string="Deadline",
@@ -32,7 +36,7 @@ class EstatePropertyOffer(models.Model):
         # Fecha de creación de la oferta; si aún no se guarda, hoy
         self.ensure_one()
         if self.create_date:
-            return self.create_date.date()
+            return fields.Date.context_today(self, self.create_date)
         return fields.Date.context_today(self)
 
     @api.depends("create_date", "validity")
