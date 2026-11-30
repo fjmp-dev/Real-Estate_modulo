@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Botón inteligente "Oportunidades" en el formulario de la propiedad -->
+    <record id="estate_property_view_form_inherit_crm" model="ir.ui.view">
+        <field name="name">estate.property.form.inherit.crm</field>
+        <field name="model">estate.property</field>
+        <field name="inherit_id" ref="estate.estate_property_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_leads" type="object" class="oe_stat_button" icon="fa-handshake-o">
+                    <field name="lead_count" widget="statinfo" string="Opportunities"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

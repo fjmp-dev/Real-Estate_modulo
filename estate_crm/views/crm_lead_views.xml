@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pestaña "Bienes raíces" en el formulario de la oportunidad -->
+    <record id="crm_lead_view_form_inherit_estate" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.estate</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Real Estate" name="estate">
+                    <group>
+                        <field name="estate_property_id"/>
+                        <field name="estate_offer_id"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

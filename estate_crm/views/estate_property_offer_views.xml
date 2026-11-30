@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Columna "Oportunidad" en la lista de ofertas -->
+    <record id="estate_property_offer_view_list_inherit_crm" model="ir.ui.view">
+        <field name="name">estate.property.offer.list.inherit.crm</field>
+        <field name="model">estate.property.offer</field>
+        <field name="inherit_id" ref="estate.estate_property_offer_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='status']" position="before">
+                <field name="lead_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

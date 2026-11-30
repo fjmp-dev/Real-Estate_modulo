@@ -10,6 +10,8 @@ de Odoo 19, con mejoras adicionales.
 | --- | --- |
 | `estate` | Propiedades, tipos, etiquetas y ofertas de compra, con todo su flujo de venta |
 | `estate_account` | Módulo puente: al vender una propiedad crea la factura de comisión (6% + 100 de gastos administrativos) |
+| `estate_visit` | Agenda de visitas a propiedades con vista de calendario, estados y chatter |
+| `estate_crm` | Módulo puente con CRM: cada oferta crea una oportunidad; aceptarla la marca ganada y rechazarla, perdida |
 
 ## Funcionalidades
 
@@ -23,10 +25,10 @@ de Odoo 19, con mejoras adicionales.
 
 ## Mejoras adicionales al tutorial
 
-- **Pruebas unitarias:** 13 pruebas automáticas (`estate/tests`, `estate_account/tests`)
+- **Pruebas unitarias:** 21 pruebas automáticas en los 4 módulos
 - **Historial y chatter:** seguimiento de cambios, mensajes y actividades (`mail.thread`)
-- **Traducción al español:** `i18n/es_419.po` en ambos módulos
-- **Datos de demostración:** 30 propiedades y 47 ofertas en la CDMX (`estate/data/estate_demo.xml`)
+- **Traducción al español:** `i18n/es_419.po` en los 4 módulos
+- **Datos de demostración:** 30 propiedades, 47 ofertas y 16 visitas en la CDMX
 - Reglas de negocio extra: no se vende sin oferta aceptada ni se oferta por una propiedad vendida
 
 ## Instalación
@@ -35,17 +37,17 @@ Requisitos: Odoo 19 Community, Python 3.12, PostgreSQL 13 o superior.
 
 ```bash
 git clone https://github.com/fjmp-dev/Real-Estate_modulo.git
-python odoo-bin --addons-path=addons,/ruta/a/Real-Estate_modulo -d mi_base -i estate,estate_account --with-demo
+python odoo-bin --addons-path=addons,/ruta/a/Real-Estate_modulo -d mi_base -i estate,estate_account,estate_visit,estate_crm --with-demo
 ```
 
 ## Pruebas
 
 ```bash
-python odoo-bin --addons-path=addons,/ruta/a/Real-Estate_modulo -d mi_base -u estate,estate_account \
-    --test-enable --test-tags /estate,/estate_account --stop-after-init
+python odoo-bin --addons-path=addons,/ruta/a/Real-Estate_modulo -d mi_base -u estate,estate_account,estate_visit,estate_crm \
+    --test-enable --test-tags /estate,/estate_account,/estate_visit,/estate_crm --stop-after-init
 ```
 
-Resultado esperado: `0 failed, 0 error(s) of 13 tests`.
+Resultado esperado: `0 failed, 0 error(s) of 21 tests`.
 
 ## Autor
 

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Visitas de demostración: algunas ya realizadas y otras programadas para esta semana -->
+    <record id="visit_01" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_01"/>
+        <field name="partner_id" ref="estate.partner_03"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=16, minute=0, second=0, microsecond=0) + relativedelta(days=-6)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+        <field name="notes">El cliente mostró interés y pidió información de financiamiento.</field>
+    </record>
+    <record id="visit_02" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_02"/>
+        <field name="partner_id" ref="estate.partner_05"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=18, minute=0, second=0, microsecond=0) + relativedelta(days=-5)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.5</field>
+        <field name="notes">El cliente mostró interés y pidió información de financiamiento.</field>
+    </record>
+    <record id="visit_03" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_11"/>
+        <field name="partner_id" ref="estate.partner_08"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=17, minute=0, second=0, microsecond=0) + relativedelta(days=-4)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+        <field name="notes">El cliente mostró interés y pidió información de financiamiento.</field>
+    </record>
+    <record id="visit_04" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_13"/>
+        <field name="partner_id" ref="estate.partner_02"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=23, minute=0, second=0, microsecond=0) + relativedelta(days=-3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">0.5</field>
+        <field name="notes">El cliente canceló por motivos personales.</field>
+    </record>
+    <record id="visit_05" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_16"/>
+        <field name="partner_id" ref="estate.partner_10"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=16, minute=0, second=0, microsecond=0) + relativedelta(days=-2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+        <field name="notes">El cliente mostró interés y pidió información de financiamiento.</field>
+    </record>
+    <record id="visit_06" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_20"/>
+        <field name="partner_id" ref="estate.partner_12"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=19, minute=0, second=0, microsecond=0) + relativedelta(days=-1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+        <field name="notes">El cliente mostró interés y pidió información de financiamiento.</field>
+    </record>
+    <record id="visit_07" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_03"/>
+        <field name="partner_id" ref="estate.partner_01"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=16, minute=0, second=0, microsecond=0) + relativedelta(days=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+    </record>
+    <record id="visit_08" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_04"/>
+        <field name="partner_id" ref="estate.partner_14"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=20, minute=0, second=0, microsecond=0) + relativedelta(days=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.5</field>
+    </record>
+    <record id="visit_09" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_12"/>
+        <field name="partner_id" ref="estate.partner_06"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=17, minute=0, second=0, microsecond=0) + relativedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+    </record>
+    <record id="visit_10" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_17"/>
+        <field name="partner_id" ref="estate.partner_09"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=22, minute=0, second=0, microsecond=0) + relativedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+    </record>
+    <record id="visit_11" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_21"/>
+        <field name="partner_id" ref="estate.partner_04"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=16, minute=0, second=0, microsecond=0) + relativedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">2.0</field>
+    </record>
+    <record id="visit_12" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_24"/>
+        <field name="partner_id" ref="estate.partner_11"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=18, minute=0, second=0, microsecond=0) + relativedelta(days=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+    </record>
+    <record id="visit_13" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_28"/>
+        <field name="partner_id" ref="estate.partner_07"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=17, minute=0, second=0, microsecond=0) + relativedelta(days=4)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+    </record>
+    <record id="visit_14" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_29"/>
+        <field name="partner_id" ref="estate.partner_13"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=21, minute=0, second=0, microsecond=0) + relativedelta(days=5)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+    </record>
+    <record id="visit_15" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_30"/>
+        <field name="partner_id" ref="estate.partner_15"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=16, minute=0, second=0, microsecond=0) + relativedelta(days=6)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.5</field>
+    </record>
+    <record id="visit_16" model="estate.property.visit">
+        <field name="property_id" ref="estate.property_06"/>
+        <field name="partner_id" ref="estate.partner_02"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today().replace(hour=19, minute=0, second=0, microsecond=0) + relativedelta(days=7)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration">1.0</field>
+    </record>
+
+    <function model="estate.property.visit" name="action_done" eval="[[ref('visit_01')]]"/>
+    <function model="estate.property.visit" name="action_done" eval="[[ref('visit_02')]]"/>
+    <function model="estate.property.visit" name="action_done" eval="[[ref('visit_03')]]"/>
+    <function model="estate.property.visit" name="action_cancel" eval="[[ref('visit_04')]]"/>
+    <function model="estate.property.visit" name="action_done" eval="[[ref('visit_05')]]"/>
+    <function model="estate.property.visit" name="action_done" eval="[[ref('visit_06')]]"/>
+</odoo>

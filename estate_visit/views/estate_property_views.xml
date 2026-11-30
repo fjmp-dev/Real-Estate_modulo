@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Botón inteligente "Visitas" en el formulario de la propiedad -->
+    <record id="estate_property_view_form_inherit_visit" model="ir.ui.view">
+        <field name="name">estate.property.form.inherit.visit</field>
+        <field name="model">estate.property</field>
+        <field name="inherit_id" ref="estate.estate_property_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_visits" type="object" class="oe_stat_button" icon="fa-calendar">
+                    <field name="visit_count" widget="statinfo" string="Visits"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

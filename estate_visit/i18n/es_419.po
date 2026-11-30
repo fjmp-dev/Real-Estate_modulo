@@ -1,0 +1,357 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* estate_visit
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 05:39+0000\n"
+"PO-Revision-Date: 2026-11-30 05:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ícono del tipo de actividad"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__user_id
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_search
+msgid "Agent"
+msgstr "Agente"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: estate_visit
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_form
+msgid "Cancel Visit"
+msgstr "Cancelar visita"
+
+#. module: estate_visit
+#: model:ir.model.fields.selection,name:estate_visit.selection__estate_property_visit__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#. module: estate_visit
+#. odoo-python
+#: code:addons/estate_visit/models/estate_property_visit.py:0
+msgid "Cancelled visits cannot be marked as done."
+msgstr "Las visitas canceladas no se pueden marcar como realizadas."
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property__display_name
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: estate_visit
+#: model:ir.model.fields.selection,name:estate_visit.selection__estate_property_visit__state__done
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_search
+msgid "Done"
+msgstr "Realizada"
+
+#. module: estate_visit
+#. odoo-python
+#: code:addons/estate_visit/models/estate_property_visit.py:0
+msgid "Done visits cannot be cancelled."
+msgstr "Las visitas realizadas no se pueden cancelar."
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__duration
+msgid "Duration (hours)"
+msgstr "Duración (horas)"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__date_stop
+msgid "End"
+msgstr "Fin"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: estate_visit
+#: model:ir.model.fields,help:estate_visit.field_estate_property_visit__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ícono de Font Awesome, por ejemplo, fa-tasks"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__has_message
+msgid "Has Message"
+msgstr "Tiene mensajes"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property__id
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__id
+msgid "ID"
+msgstr "ID"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__activity_exception_icon
+msgid "Icon"
+msgstr "Ícono"
+
+#. module: estate_visit
+#: model:ir.model.fields,help:estate_visit.field_estate_property_visit__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ícono que indica una actividad de excepción."
+
+#. module: estate_visit
+#: model:ir.model.fields,help:estate_visit.field_estate_property_visit__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcada, hay mensajes nuevos que requieren su atención."
+
+#. module: estate_visit
+#: model:ir.model.fields,help:estate_visit.field_estate_property_visit__message_has_error
+#: model:ir.model.fields,help:estate_visit.field_estate_property_visit__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcada, algunos mensajes tienen un error de envío."
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: estate_visit
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_form
+msgid "Mark as Done"
+msgstr "Marcar como realizada"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de envío del mensaje"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: estate_visit
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_search
+msgid "My Visits"
+msgstr "Mis visitas"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Evento de calendario de la siguiente actividad"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__notes
+msgid "Notes"
+msgstr "Notas"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property__visit_count
+msgid "Number of Visits"
+msgstr "Número de visitas"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: estate_visit
+#: model:ir.model.fields,help:estate_visit.field_estate_property_visit__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: estate_visit
+#: model:ir.model.fields,help:estate_visit.field_estate_property_visit__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de envío"
+
+#. module: estate_visit
+#: model:ir.model.fields.selection,name:estate_visit.selection__estate_property_visit__state__planned
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_search
+msgid "Planned"
+msgstr "Programada"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__property_id
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_search
+msgid "Property"
+msgstr "Propiedad"
+
+#. module: estate_visit
+#: model:ir.model,name:estate_visit.model_estate_property
+msgid "Real Estate Property"
+msgstr "Propiedad inmobiliaria"
+
+#. module: estate_visit
+#: model:ir.model,name:estate_visit.model_estate_property_visit
+msgid "Real Estate Property Visit"
+msgstr "Visita a propiedad inmobiliaria"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de envío del SMS"
+
+#. module: estate_visit
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_search
+msgid "Search Visits"
+msgstr "Buscar visitas"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__date_start
+msgid "Start"
+msgstr "Inicio"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__state
+msgid "Status"
+msgstr "Estado"
+
+#. module: estate_visit
+#: model:ir.model.fields,help:estate_visit.field_estate_property_visit__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado basado en actividades\n"
+"Vencida: la fecha límite ya pasó\n"
+"Hoy: la fecha de la actividad es hoy\n"
+"Planeada: actividades futuras."
+
+#. module: estate_visit
+#: model:ir.model.constraint,message:estate_visit.constraint_estate_property_visit_check_duration
+msgid "The visit duration must be positive."
+msgstr "La duración de la visita debe ser mayor que cero."
+
+#. module: estate_visit
+#: model:ir.model.fields,help:estate_visit.field_estate_property_visit__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad de excepción en el registro."
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__name
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_form
+msgid "Visit"
+msgstr "Visita"
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__partner_id
+msgid "Visitor"
+msgstr "Visitante"
+
+#. module: estate_visit
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_form
+msgid "Visitor feedback, questions, next steps..."
+msgstr "Comentarios del visitante, dudas, siguientes pasos..."
+
+#. module: estate_visit
+#. odoo-python
+#: code:addons/estate_visit/models/estate_property.py:0
+#: model:ir.actions.act_window,name:estate_visit.estate_property_visit_action
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property__visit_ids
+#: model:ir.ui.menu,name:estate_visit.estate_visit_menu
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_view_form_inherit_visit
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_calendar
+#: model_terms:ir.ui.view,arch_db:estate_visit.estate_property_visit_view_list
+msgid "Visits"
+msgstr "Visitas"
+
+#. module: estate_visit
+#. odoo-python
+#: code:addons/estate_visit/models/estate_property_visit.py:0
+msgid "Visits cannot be scheduled for sold or cancelled properties."
+msgstr "No se pueden agendar visitas a propiedades vendidas o canceladas."
+
+#. module: estate_visit
+#: model:ir.model.fields,field_description:estate_visit.field_estate_property_visit__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: estate_visit
+#: model:ir.model.fields,help:estate_visit.field_estate_property_visit__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"

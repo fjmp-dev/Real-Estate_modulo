@@ -1,0 +1,79 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* estate_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 05:36+0000\n"
+"PO-Revision-Date: 2026-11-30 05:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: estate_crm
+#: model:ir.model.fields,field_description:estate_crm.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:estate_crm.field_estate_property__display_name
+#: model:ir.model.fields,field_description:estate_crm.field_estate_property_offer__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: estate_crm
+#: model:ir.model.fields,field_description:estate_crm.field_crm_lead__id
+#: model:ir.model.fields,field_description:estate_crm.field_estate_property__id
+#: model:ir.model.fields,field_description:estate_crm.field_estate_property_offer__id
+msgid "ID"
+msgstr "ID"
+
+#. module: estate_crm
+#: model:ir.model,name:estate_crm.model_crm_lead
+msgid "Lead"
+msgstr "Lead"
+
+#. module: estate_crm
+#: model:ir.model.fields,field_description:estate_crm.field_estate_property__lead_count
+msgid "Number of Opportunities"
+msgstr "Número de oportunidades"
+
+#. module: estate_crm
+#. odoo-python
+#: code:addons/estate_crm/models/estate_property_offer.py:0
+msgid "Offer for %(property)s"
+msgstr "Oferta por %(property)s"
+
+#. module: estate_crm
+#. odoo-python
+#: code:addons/estate_crm/models/estate_property.py:0
+#: model_terms:ir.ui.view,arch_db:estate_crm.estate_property_view_form_inherit_crm
+msgid "Opportunities"
+msgstr "Oportunidades"
+
+#. module: estate_crm
+#: model:ir.model.fields,field_description:estate_crm.field_estate_property_offer__lead_id
+msgid "Opportunity"
+msgstr "Oportunidad"
+
+#. module: estate_crm
+#: model_terms:ir.ui.view,arch_db:estate_crm.crm_lead_view_form_inherit_estate
+msgid "Real Estate"
+msgstr "Bienes raíces"
+
+#. module: estate_crm
+#: model:ir.model.fields,field_description:estate_crm.field_crm_lead__estate_offer_id
+msgid "Real Estate Offer"
+msgstr "Oferta inmobiliaria"
+
+#. module: estate_crm
+#: model:ir.model,name:estate_crm.model_estate_property
+#: model:ir.model.fields,field_description:estate_crm.field_crm_lead__estate_property_id
+msgid "Real Estate Property"
+msgstr "Propiedad inmobiliaria"
+
+#. module: estate_crm
+#: model:ir.model,name:estate_crm.model_estate_property_offer
+msgid "Real Estate Property Offer"
+msgstr "Oferta de propiedad inmobiliaria"
