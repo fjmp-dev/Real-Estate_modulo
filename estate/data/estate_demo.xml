@@ -1,0 +1,902 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Datos de demostración: solo se cargan en bases de datos creadas con datos demo -->
+
+    <!-- Tipos de propiedad -->
+    <record id="type_casa" model="estate.property.type">
+        <field name="name">Casa</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="type_departamento" model="estate.property.type">
+        <field name="name">Departamento</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="type_penthouse" model="estate.property.type">
+        <field name="name">Penthouse</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="type_loft" model="estate.property.type">
+        <field name="name">Loft</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="type_terreno" model="estate.property.type">
+        <field name="name">Terreno</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="type_oficina" model="estate.property.type">
+        <field name="name">Oficina</field>
+        <field name="sequence">6</field>
+    </record>
+
+    <!-- Etiquetas -->
+    <record id="tag_lujo" model="estate.property.tag">
+        <field name="name">Lujo</field>
+        <field name="color">1</field>
+    </record>
+    <record id="tag_remodelada" model="estate.property.tag">
+        <field name="name">Remodelada</field>
+        <field name="color">4</field>
+    </record>
+    <record id="tag_acogedora" model="estate.property.tag">
+        <field name="name">Acogedora</field>
+        <field name="color">3</field>
+    </record>
+    <record id="tag_vista" model="estate.property.tag">
+        <field name="name">Con vista</field>
+        <field name="color">2</field>
+    </record>
+    <record id="tag_pet" model="estate.property.tag">
+        <field name="name">Pet friendly</field>
+        <field name="color">10</field>
+    </record>
+    <record id="tag_amueblada" model="estate.property.tag">
+        <field name="name">Amueblada</field>
+        <field name="color">5</field>
+    </record>
+    <record id="tag_metro" model="estate.property.tag">
+        <field name="name">Cerca del metro</field>
+        <field name="color">7</field>
+    </record>
+    <record id="tag_seguridad" model="estate.property.tag">
+        <field name="name">Seguridad 24/7</field>
+        <field name="color">9</field>
+    </record>
+
+    <!-- Compradores -->
+    <record id="partner_01" model="res.partner">
+        <field name="name">Alejandro Ruiz</field>
+    </record>
+    <record id="partner_02" model="res.partner">
+        <field name="name">Valeria Gómez</field>
+    </record>
+    <record id="partner_03" model="res.partner">
+        <field name="name">Diego Fernández</field>
+    </record>
+    <record id="partner_04" model="res.partner">
+        <field name="name">Camila Torres</field>
+    </record>
+    <record id="partner_05" model="res.partner">
+        <field name="name">Santiago Morales</field>
+    </record>
+    <record id="partner_06" model="res.partner">
+        <field name="name">Regina Castillo</field>
+    </record>
+    <record id="partner_07" model="res.partner">
+        <field name="name">Mateo Vargas</field>
+    </record>
+    <record id="partner_08" model="res.partner">
+        <field name="name">Ximena Rojas</field>
+    </record>
+    <record id="partner_09" model="res.partner">
+        <field name="name">Emiliano Ortega</field>
+    </record>
+    <record id="partner_10" model="res.partner">
+        <field name="name">Renata Navarro</field>
+    </record>
+    <record id="partner_11" model="res.partner">
+        <field name="name">Sebastián Medina</field>
+    </record>
+    <record id="partner_12" model="res.partner">
+        <field name="name">Fernanda Silva</field>
+    </record>
+    <record id="partner_13" model="res.partner">
+        <field name="name">Leonardo Cruz</field>
+    </record>
+    <record id="partner_14" model="res.partner">
+        <field name="name">Daniela Herrera</field>
+    </record>
+    <record id="partner_15" model="res.partner">
+        <field name="name">Inmobiliaria Polanco S.A. de C.V.</field>
+        <field name="is_company" eval="True"/>
+    </record>
+
+    <!-- Propiedades y ofertas -->
+    <record id="property_01" model="estate.property">
+        <field name="name">Penthouse Narvarte</field>
+        <field name="description">Penthouse con terraza privada y vista panorámica</field>
+        <field name="property_type_id" ref="type_penthouse"/>
+        <field name="postcode">03020</field>
+        <field name="expected_price">27600000</field>
+        <field name="bedrooms">3</field>
+        <field name="living_area">247</field>
+        <field name="facades">3</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+    </record>
+    <record id="offer_001" model="estate.property.offer">
+        <field name="property_id" ref="property_01"/>
+        <field name="partner_id" ref="partner_07"/>
+        <field name="price">25000000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_02" model="estate.property">
+        <field name="name">Loft Xoco</field>
+        <field name="description">Loft industrial con techos altos</field>
+        <field name="property_type_id" ref="type_loft"/>
+        <field name="postcode">03330</field>
+        <field name="expected_price">5700000</field>
+        <field name="bedrooms">4</field>
+        <field name="living_area">114</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=5)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_seguridad'), ref('tag_vista'), ref('tag_pet')])]"/>
+    </record>
+    <record id="offer_002" model="estate.property.offer">
+        <field name="property_id" ref="property_02"/>
+        <field name="partner_id" ref="partner_09"/>
+        <field name="price">5600000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_03" model="estate.property">
+        <field name="name">Oficina Tlalpan</field>
+        <field name="description">Oficina con sala de juntas y recepción</field>
+        <field name="property_type_id" ref="type_oficina"/>
+        <field name="postcode">14000</field>
+        <field name="expected_price">8400000</field>
+        <field name="bedrooms">0</field>
+        <field name="living_area">127</field>
+        <field name="facades">3</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=8)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_vista'), ref('tag_metro'), ref('tag_lujo')])]"/>
+    </record>
+
+    <record id="property_04" model="estate.property">
+        <field name="name">Loft Santa Fe</field>
+        <field name="description">Loft industrial con techos altos</field>
+        <field name="property_type_id" ref="type_loft"/>
+        <field name="postcode">05348</field>
+        <field name="expected_price">4100000</field>
+        <field name="bedrooms">3</field>
+        <field name="living_area">59</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=3)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+    </record>
+
+    <record id="property_05" model="estate.property">
+        <field name="name">Loft San Ángel</field>
+        <field name="description">Loft industrial con techos altos</field>
+        <field name="property_type_id" ref="type_loft"/>
+        <field name="postcode">01000</field>
+        <field name="expected_price">6500000</field>
+        <field name="bedrooms">4</field>
+        <field name="living_area">277</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=5)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+    </record>
+    <record id="offer_003" model="estate.property.offer">
+        <field name="property_id" ref="property_05"/>
+        <field name="partner_id" ref="partner_08"/>
+        <field name="price">6000000</field>
+        <field name="validity">30</field>
+    </record>
+    <record id="offer_004" model="estate.property.offer">
+        <field name="property_id" ref="property_05"/>
+        <field name="partner_id" ref="partner_02"/>
+        <field name="price">6300000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_005" model="estate.property.offer">
+        <field name="property_id" ref="property_05"/>
+        <field name="partner_id" ref="partner_11"/>
+        <field name="price">6400000</field>
+        <field name="validity">7</field>
+    </record>
+    <record id="offer_006" model="estate.property.offer">
+        <field name="property_id" ref="property_05"/>
+        <field name="partner_id" ref="partner_05"/>
+        <field name="price">6400000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_06" model="estate.property">
+        <field name="name">Oficina Anzures</field>
+        <field name="description">Oficina corporativa en edificio clase A</field>
+        <field name="property_type_id" ref="type_oficina"/>
+        <field name="postcode">11590</field>
+        <field name="expected_price">8200000</field>
+        <field name="bedrooms">0</field>
+        <field name="living_area">285</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+    </record>
+
+    <record id="property_07" model="estate.property">
+        <field name="name">Terreno Polanco</field>
+        <field name="description">Terreno con uso de suelo mixto</field>
+        <field name="property_type_id" ref="type_terreno"/>
+        <field name="postcode">11560</field>
+        <field name="expected_price">9500000</field>
+        <field name="bedrooms">0</field>
+        <field name="living_area">574</field>
+        <field name="facades">2</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_acogedora'), ref('tag_lujo')])]"/>
+    </record>
+    <record id="offer_007" model="estate.property.offer">
+        <field name="property_id" ref="property_07"/>
+        <field name="partner_id" ref="partner_15"/>
+        <field name="price">8300000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_008" model="estate.property.offer">
+        <field name="property_id" ref="property_07"/>
+        <field name="partner_id" ref="partner_03"/>
+        <field name="price">9000000</field>
+        <field name="validity">30</field>
+    </record>
+
+    <record id="property_08" model="estate.property">
+        <field name="name">Loft Pedregal</field>
+        <field name="description">Loft industrial con techos altos</field>
+        <field name="property_type_id" ref="type_loft"/>
+        <field name="postcode">01900</field>
+        <field name="expected_price">3800000</field>
+        <field name="bedrooms">2</field>
+        <field name="living_area">247</field>
+        <field name="facades">1</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+    </record>
+    <record id="offer_009" model="estate.property.offer">
+        <field name="property_id" ref="property_08"/>
+        <field name="partner_id" ref="partner_05"/>
+        <field name="price">3400000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_010" model="estate.property.offer">
+        <field name="property_id" ref="property_08"/>
+        <field name="partner_id" ref="partner_08"/>
+        <field name="price">3500000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_09" model="estate.property">
+        <field name="name">Loft Lomas de Chapultepec</field>
+        <field name="description">Loft industrial con techos altos</field>
+        <field name="property_type_id" ref="type_loft"/>
+        <field name="postcode">11000</field>
+        <field name="expected_price">5700000</field>
+        <field name="bedrooms">2</field>
+        <field name="living_area">133</field>
+        <field name="facades">2</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_metro')])]"/>
+    </record>
+
+    <record id="property_10" model="estate.property">
+        <field name="name">Oficina Xoco</field>
+        <field name="description">Oficina corporativa en edificio clase A</field>
+        <field name="property_type_id" ref="type_oficina"/>
+        <field name="postcode">03330</field>
+        <field name="expected_price">5500000</field>
+        <field name="bedrooms">0</field>
+        <field name="living_area">386</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=8)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+    </record>
+
+    <record id="property_11" model="estate.property">
+        <field name="name">Terreno Xoco</field>
+        <field name="description">Terreno con uso de suelo mixto</field>
+        <field name="property_type_id" ref="type_terreno"/>
+        <field name="postcode">03330</field>
+        <field name="expected_price">11600000</field>
+        <field name="bedrooms">0</field>
+        <field name="living_area">464</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=5)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_metro')])]"/>
+    </record>
+    <record id="offer_011" model="estate.property.offer">
+        <field name="property_id" ref="property_11"/>
+        <field name="partner_id" ref="partner_13"/>
+        <field name="price">10200000</field>
+        <field name="validity">30</field>
+    </record>
+    <record id="offer_012" model="estate.property.offer">
+        <field name="property_id" ref="property_11"/>
+        <field name="partner_id" ref="partner_14"/>
+        <field name="price">10700000</field>
+        <field name="validity">14</field>
+    </record>
+
+    <record id="property_12" model="estate.property">
+        <field name="name">Loft Roma Norte</field>
+        <field name="description">Loft moderno de concepto abierto</field>
+        <field name="property_type_id" ref="type_loft"/>
+        <field name="postcode">06700</field>
+        <field name="expected_price">4600000</field>
+        <field name="bedrooms">4</field>
+        <field name="living_area">282</field>
+        <field name="facades">2</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=5)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+    </record>
+
+    <record id="property_13" model="estate.property">
+        <field name="name">Loft San Ángel</field>
+        <field name="description">Loft moderno de concepto abierto</field>
+        <field name="property_type_id" ref="type_loft"/>
+        <field name="postcode">01000</field>
+        <field name="expected_price">6600000</field>
+        <field name="bedrooms">2</field>
+        <field name="living_area">68</field>
+        <field name="facades">3</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=4)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_acogedora'), ref('tag_seguridad')])]"/>
+    </record>
+    <record id="offer_013" model="estate.property.offer">
+        <field name="property_id" ref="property_13"/>
+        <field name="partner_id" ref="partner_13"/>
+        <field name="price">5800000</field>
+        <field name="validity">30</field>
+    </record>
+    <record id="offer_014" model="estate.property.offer">
+        <field name="property_id" ref="property_13"/>
+        <field name="partner_id" ref="partner_05"/>
+        <field name="price">6200000</field>
+        <field name="validity">7</field>
+    </record>
+    <record id="offer_015" model="estate.property.offer">
+        <field name="property_id" ref="property_13"/>
+        <field name="partner_id" ref="partner_02"/>
+        <field name="price">6300000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_14" model="estate.property">
+        <field name="name">Oficina Polanco</field>
+        <field name="description">Oficina con sala de juntas y recepción</field>
+        <field name="property_type_id" ref="type_oficina"/>
+        <field name="postcode">11560</field>
+        <field name="expected_price">12200000</field>
+        <field name="bedrooms">0</field>
+        <field name="living_area">149</field>
+        <field name="facades">1</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+    </record>
+
+    <record id="property_15" model="estate.property">
+        <field name="name">Casa Polanco</field>
+        <field name="description">Casa familiar con jardín y estudio</field>
+        <field name="property_type_id" ref="type_casa"/>
+        <field name="postcode">11560</field>
+        <field name="expected_price">10100000</field>
+        <field name="bedrooms">3</field>
+        <field name="living_area">267</field>
+        <field name="facades">1</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+    </record>
+    <record id="offer_016" model="estate.property.offer">
+        <field name="property_id" ref="property_15"/>
+        <field name="partner_id" ref="partner_15"/>
+        <field name="price">9500000</field>
+        <field name="validity">7</field>
+    </record>
+    <record id="offer_017" model="estate.property.offer">
+        <field name="property_id" ref="property_15"/>
+        <field name="partner_id" ref="partner_07"/>
+        <field name="price">9500000</field>
+        <field name="validity">30</field>
+    </record>
+    <record id="offer_018" model="estate.property.offer">
+        <field name="property_id" ref="property_15"/>
+        <field name="partner_id" ref="partner_06"/>
+        <field name="price">9500000</field>
+        <field name="validity">30</field>
+    </record>
+
+    <record id="property_16" model="estate.property">
+        <field name="name">Oficina Xoco</field>
+        <field name="description">Oficina corporativa en edificio clase A</field>
+        <field name="property_type_id" ref="type_oficina"/>
+        <field name="postcode">03330</field>
+        <field name="expected_price">4900000</field>
+        <field name="bedrooms">0</field>
+        <field name="living_area">246</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_metro'), ref('tag_acogedora')])]"/>
+    </record>
+    <record id="offer_019" model="estate.property.offer">
+        <field name="property_id" ref="property_16"/>
+        <field name="partner_id" ref="partner_10"/>
+        <field name="price">4400000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_020" model="estate.property.offer">
+        <field name="property_id" ref="property_16"/>
+        <field name="partner_id" ref="partner_01"/>
+        <field name="price">4500000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_17" model="estate.property">
+        <field name="name">Terreno Polanco</field>
+        <field name="description">Terreno plano ideal para desarrollo</field>
+        <field name="property_type_id" ref="type_terreno"/>
+        <field name="postcode">11560</field>
+        <field name="expected_price">9200000</field>
+        <field name="bedrooms">0</field>
+        <field name="living_area">415</field>
+        <field name="facades">2</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_remodelada')])]"/>
+    </record>
+    <record id="offer_021" model="estate.property.offer">
+        <field name="property_id" ref="property_17"/>
+        <field name="partner_id" ref="partner_04"/>
+        <field name="price">8300000</field>
+        <field name="validity">7</field>
+    </record>
+    <record id="offer_022" model="estate.property.offer">
+        <field name="property_id" ref="property_17"/>
+        <field name="partner_id" ref="partner_13"/>
+        <field name="price">8400000</field>
+        <field name="validity">7</field>
+    </record>
+    <record id="offer_023" model="estate.property.offer">
+        <field name="property_id" ref="property_17"/>
+        <field name="partner_id" ref="partner_07"/>
+        <field name="price">8600000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_18" model="estate.property">
+        <field name="name">Terreno Polanco</field>
+        <field name="description">Terreno plano ideal para desarrollo</field>
+        <field name="property_type_id" ref="type_terreno"/>
+        <field name="postcode">11560</field>
+        <field name="expected_price">8600000</field>
+        <field name="bedrooms">0</field>
+        <field name="living_area">854</field>
+        <field name="facades">1</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=4)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_pet'), ref('tag_metro'), ref('tag_remodelada')])]"/>
+    </record>
+    <record id="offer_024" model="estate.property.offer">
+        <field name="property_id" ref="property_18"/>
+        <field name="partner_id" ref="partner_03"/>
+        <field name="price">7500000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_025" model="estate.property.offer">
+        <field name="property_id" ref="property_18"/>
+        <field name="partner_id" ref="partner_09"/>
+        <field name="price">7600000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_026" model="estate.property.offer">
+        <field name="property_id" ref="property_18"/>
+        <field name="partner_id" ref="partner_01"/>
+        <field name="price">8100000</field>
+        <field name="validity">14</field>
+    </record>
+
+    <record id="property_19" model="estate.property">
+        <field name="name">Casa Juárez</field>
+        <field name="description">Casa estilo colonial totalmente renovada</field>
+        <field name="property_type_id" ref="type_casa"/>
+        <field name="postcode">06600</field>
+        <field name="expected_price">15800000</field>
+        <field name="bedrooms">2</field>
+        <field name="living_area">295</field>
+        <field name="facades">3</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="True"/>
+        <field name="garden_area">79</field>
+        <field name="garden_orientation">east</field>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=7)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_acogedora')])]"/>
+    </record>
+    <record id="offer_027" model="estate.property.offer">
+        <field name="property_id" ref="property_19"/>
+        <field name="partner_id" ref="partner_13"/>
+        <field name="price">14500000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_028" model="estate.property.offer">
+        <field name="property_id" ref="property_19"/>
+        <field name="partner_id" ref="partner_08"/>
+        <field name="price">14700000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_20" model="estate.property">
+        <field name="name">Departamento Juárez</field>
+        <field name="description">Departamento en edificio con amenidades</field>
+        <field name="property_type_id" ref="type_departamento"/>
+        <field name="postcode">06600</field>
+        <field name="expected_price">5600000</field>
+        <field name="bedrooms">4</field>
+        <field name="living_area">57</field>
+        <field name="facades">2</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=1)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_metro'), ref('tag_seguridad')])]"/>
+    </record>
+    <record id="offer_029" model="estate.property.offer">
+        <field name="property_id" ref="property_20"/>
+        <field name="partner_id" ref="partner_04"/>
+        <field name="price">4800000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_030" model="estate.property.offer">
+        <field name="property_id" ref="property_20"/>
+        <field name="partner_id" ref="partner_14"/>
+        <field name="price">5500000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_21" model="estate.property">
+        <field name="name">Loft Santa Fe</field>
+        <field name="description">Loft moderno de concepto abierto</field>
+        <field name="property_type_id" ref="type_loft"/>
+        <field name="postcode">05348</field>
+        <field name="expected_price">5500000</field>
+        <field name="bedrooms">5</field>
+        <field name="living_area">384</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_remodelada')])]"/>
+    </record>
+    <record id="offer_031" model="estate.property.offer">
+        <field name="property_id" ref="property_21"/>
+        <field name="partner_id" ref="partner_09"/>
+        <field name="price">4800000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_032" model="estate.property.offer">
+        <field name="property_id" ref="property_21"/>
+        <field name="partner_id" ref="partner_05"/>
+        <field name="price">4900000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_22" model="estate.property">
+        <field name="name">Loft Coyoacán</field>
+        <field name="description">Loft moderno de concepto abierto</field>
+        <field name="property_type_id" ref="type_loft"/>
+        <field name="postcode">04000</field>
+        <field name="expected_price">7400000</field>
+        <field name="bedrooms">1</field>
+        <field name="living_area">365</field>
+        <field name="facades">2</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=3)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_metro'), ref('tag_acogedora'), ref('tag_pet')])]"/>
+    </record>
+    <record id="offer_033" model="estate.property.offer">
+        <field name="property_id" ref="property_22"/>
+        <field name="partner_id" ref="partner_11"/>
+        <field name="price">6900000</field>
+        <field name="validity">7</field>
+    </record>
+    <record id="offer_034" model="estate.property.offer">
+        <field name="property_id" ref="property_22"/>
+        <field name="partner_id" ref="partner_13"/>
+        <field name="price">7200000</field>
+        <field name="validity">14</field>
+    </record>
+
+    <record id="property_23" model="estate.property">
+        <field name="name">Casa Narvarte</field>
+        <field name="description">Casa en privada con vigilancia</field>
+        <field name="property_type_id" ref="type_casa"/>
+        <field name="postcode">03020</field>
+        <field name="expected_price">8600000</field>
+        <field name="bedrooms">5</field>
+        <field name="living_area">133</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="True"/>
+        <field name="garden_area">234</field>
+        <field name="garden_orientation">north</field>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_acogedora')])]"/>
+    </record>
+    <record id="offer_035" model="estate.property.offer">
+        <field name="property_id" ref="property_23"/>
+        <field name="partner_id" ref="partner_02"/>
+        <field name="price">7800000</field>
+        <field name="validity">7</field>
+    </record>
+    <record id="offer_036" model="estate.property.offer">
+        <field name="property_id" ref="property_23"/>
+        <field name="partner_id" ref="partner_09"/>
+        <field name="price">8100000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_037" model="estate.property.offer">
+        <field name="property_id" ref="property_23"/>
+        <field name="partner_id" ref="partner_14"/>
+        <field name="price">8400000</field>
+        <field name="validity">30</field>
+    </record>
+
+    <record id="property_24" model="estate.property">
+        <field name="name">Terreno Narvarte</field>
+        <field name="description">Terreno con uso de suelo mixto</field>
+        <field name="property_type_id" ref="type_terreno"/>
+        <field name="postcode">03020</field>
+        <field name="expected_price">2800000</field>
+        <field name="bedrooms">0</field>
+        <field name="living_area">1097</field>
+        <field name="facades">3</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=8)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+    </record>
+
+    <record id="property_25" model="estate.property">
+        <field name="name">Terreno San Ángel</field>
+        <field name="description">Terreno con uso de suelo mixto</field>
+        <field name="property_type_id" ref="type_terreno"/>
+        <field name="postcode">01000</field>
+        <field name="expected_price">5300000</field>
+        <field name="bedrooms">0</field>
+        <field name="living_area">1041</field>
+        <field name="facades">2</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=4)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_metro'), ref('tag_acogedora'), ref('tag_remodelada')])]"/>
+    </record>
+    <record id="offer_038" model="estate.property.offer">
+        <field name="property_id" ref="property_25"/>
+        <field name="partner_id" ref="partner_08"/>
+        <field name="price">4700000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_26" model="estate.property">
+        <field name="name">Loft Del Valle</field>
+        <field name="description">Loft industrial con techos altos</field>
+        <field name="property_type_id" ref="type_loft"/>
+        <field name="postcode">03100</field>
+        <field name="expected_price">4600000</field>
+        <field name="bedrooms">1</field>
+        <field name="living_area">218</field>
+        <field name="facades">2</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=3)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_seguridad'), ref('tag_acogedora')])]"/>
+    </record>
+    <record id="offer_039" model="estate.property.offer">
+        <field name="property_id" ref="property_26"/>
+        <field name="partner_id" ref="partner_07"/>
+        <field name="price">4300000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_040" model="estate.property.offer">
+        <field name="property_id" ref="property_26"/>
+        <field name="partner_id" ref="partner_01"/>
+        <field name="price">4300000</field>
+        <field name="validity">30</field>
+    </record>
+
+    <record id="property_27" model="estate.property">
+        <field name="name">Penthouse Condesa</field>
+        <field name="description">Penthouse de doble altura con roof garden</field>
+        <field name="property_type_id" ref="type_penthouse"/>
+        <field name="postcode">06140</field>
+        <field name="expected_price">21900000</field>
+        <field name="bedrooms">4</field>
+        <field name="living_area">402</field>
+        <field name="facades">1</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_metro')])]"/>
+    </record>
+    <record id="offer_041" model="estate.property.offer">
+        <field name="property_id" ref="property_27"/>
+        <field name="partner_id" ref="partner_06"/>
+        <field name="price">19600000</field>
+        <field name="validity">30</field>
+    </record>
+    <record id="offer_042" model="estate.property.offer">
+        <field name="property_id" ref="property_27"/>
+        <field name="partner_id" ref="partner_10"/>
+        <field name="price">20400000</field>
+        <field name="validity">30</field>
+    </record>
+
+    <record id="property_28" model="estate.property">
+        <field name="name">Loft Narvarte</field>
+        <field name="description">Loft industrial con techos altos</field>
+        <field name="property_type_id" ref="type_loft"/>
+        <field name="postcode">03020</field>
+        <field name="expected_price">3300000</field>
+        <field name="bedrooms">2</field>
+        <field name="living_area">380</field>
+        <field name="facades">1</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=5)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+    </record>
+    <record id="offer_043" model="estate.property.offer">
+        <field name="property_id" ref="property_28"/>
+        <field name="partner_id" ref="partner_09"/>
+        <field name="price">2900000</field>
+        <field name="validity">7</field>
+    </record>
+    <record id="offer_044" model="estate.property.offer">
+        <field name="property_id" ref="property_28"/>
+        <field name="partner_id" ref="partner_13"/>
+        <field name="price">3100000</field>
+        <field name="validity">7</field>
+    </record>
+
+    <record id="property_29" model="estate.property">
+        <field name="name">Departamento Narvarte</field>
+        <field name="description">Departamento en edificio con amenidades</field>
+        <field name="property_type_id" ref="type_departamento"/>
+        <field name="postcode">03020</field>
+        <field name="expected_price">9300000</field>
+        <field name="bedrooms">4</field>
+        <field name="living_area">160</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_pet')])]"/>
+    </record>
+    <record id="offer_045" model="estate.property.offer">
+        <field name="property_id" ref="property_29"/>
+        <field name="partner_id" ref="partner_12"/>
+        <field name="price">8200000</field>
+        <field name="validity">30</field>
+    </record>
+    <record id="offer_046" model="estate.property.offer">
+        <field name="property_id" ref="property_29"/>
+        <field name="partner_id" ref="partner_09"/>
+        <field name="price">8300000</field>
+        <field name="validity">14</field>
+    </record>
+    <record id="offer_047" model="estate.property.offer">
+        <field name="property_id" ref="property_29"/>
+        <field name="partner_id" ref="partner_04"/>
+        <field name="price">8500000</field>
+        <field name="validity">14</field>
+    </record>
+
+    <record id="property_30" model="estate.property">
+        <field name="name">Penthouse Narvarte</field>
+        <field name="description">Penthouse con terraza privada y vista panorámica</field>
+        <field name="property_type_id" ref="type_penthouse"/>
+        <field name="postcode">03020</field>
+        <field name="expected_price">20500000</field>
+        <field name="bedrooms">3</field>
+        <field name="living_area">305</field>
+        <field name="facades">1</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="date_availability" eval="(DateTime.today() + relativedelta(months=8)).strftime('%Y-%m-%d')"/>
+        <field name="salesperson_id" ref="base.user_demo"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_lujo'), ref('tag_amueblada')])]"/>
+    </record>
+
+    <!-- Flujo real: rechazar, aceptar, vender y cancelar con los mismos botones de la app -->
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_003')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_004')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_005')]]"/>
+    <function model="estate.property.offer" name="action_accept" eval="[[ref('offer_006')]]"/>
+    <function model="estate.property" name="action_sold" eval="[[ref('property_05')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_007')]]"/>
+    <function model="estate.property.offer" name="action_accept" eval="[[ref('offer_008')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_009')]]"/>
+    <function model="estate.property.offer" name="action_accept" eval="[[ref('offer_010')]]"/>
+    <function model="estate.property" name="action_sold" eval="[[ref('property_08')]]"/>
+    <function model="estate.property" name="action_cancel" eval="[[ref('property_09')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_016')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_017')]]"/>
+    <function model="estate.property.offer" name="action_accept" eval="[[ref('offer_018')]]"/>
+    <function model="estate.property" name="action_sold" eval="[[ref('property_15')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_024')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_025')]]"/>
+    <function model="estate.property.offer" name="action_accept" eval="[[ref('offer_026')]]"/>
+    <function model="estate.property" name="action_sold" eval="[[ref('property_18')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_027')]]"/>
+    <function model="estate.property.offer" name="action_accept" eval="[[ref('offer_028')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_033')]]"/>
+    <function model="estate.property.offer" name="action_accept" eval="[[ref('offer_034')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_035')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_036')]]"/>
+    <function model="estate.property.offer" name="action_accept" eval="[[ref('offer_037')]]"/>
+    <function model="estate.property" name="action_cancel" eval="[[ref('property_25')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_039')]]"/>
+    <function model="estate.property.offer" name="action_accept" eval="[[ref('offer_040')]]"/>
+    <function model="estate.property.offer" name="action_refuse" eval="[[ref('offer_041')]]"/>
+    <function model="estate.property.offer" name="action_accept" eval="[[ref('offer_042')]]"/>
+    <function model="estate.property" name="action_sold" eval="[[ref('property_27')]]"/>
+</odoo>

@@ -1,0 +1,52 @@
+# Real Estate – Módulo para Odoo 19
+
+Módulo de anuncios inmobiliarios desarrollado siguiendo el tutorial oficial
+[Server Framework 101](https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101.html)
+de Odoo 19, con mejoras adicionales.
+
+## Módulos
+
+| Módulo | Qué hace |
+| --- | --- |
+| `estate` | Propiedades, tipos, etiquetas y ofertas de compra, con todo su flujo de venta |
+| `estate_account` | Módulo puente: al vender una propiedad crea la factura de comisión (6% + 100 de gastos administrativos) |
+
+## Funcionalidades
+
+- Propiedades con flujo de estados: Nueva → Oferta recibida → Oferta aceptada → Vendida / Cancelada
+- Ofertas con fecha límite calculada, aceptación y rechazo
+- Campos calculados (área total, mejor oferta) y onchange (jardín)
+- Restricciones SQL y Python (precios positivos, nombres únicos, venta mínima al 90% del precio esperado)
+- Vistas de lista, formulario, búsqueda y kanban, con colores y botones condicionales
+- Herencia de `res.users`: cada vendedor ve sus propiedades disponibles en su ficha
+- Factura automática al vender (`estate_account`)
+
+## Mejoras adicionales al tutorial
+
+- **Pruebas unitarias:** 13 pruebas automáticas (`estate/tests`, `estate_account/tests`)
+- **Historial y chatter:** seguimiento de cambios, mensajes y actividades (`mail.thread`)
+- **Traducción al español:** `i18n/es_419.po` en ambos módulos
+- **Datos de demostración:** 30 propiedades y 47 ofertas en la CDMX (`estate/data/estate_demo.xml`)
+- Reglas de negocio extra: no se vende sin oferta aceptada ni se oferta por una propiedad vendida
+
+## Instalación
+
+Requisitos: Odoo 19 Community, Python 3.12, PostgreSQL 13 o superior.
+
+```bash
+git clone https://github.com/fjmp-dev/Real-Estate_modulo.git
+python odoo-bin --addons-path=addons,/ruta/a/Real-Estate_modulo -d mi_base -i estate,estate_account --with-demo
+```
+
+## Pruebas
+
+```bash
+python odoo-bin --addons-path=addons,/ruta/a/Real-Estate_modulo -d mi_base -u estate,estate_account \
+    --test-enable --test-tags /estate,/estate_account --stop-after-init
+```
+
+Resultado esperado: `0 failed, 0 error(s) of 13 tests`.
+
+## Autor
+
+Francisco Javier Martínez Peña
